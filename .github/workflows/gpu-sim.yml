@@ -53,7 +53,7 @@ jobs:
             APP_HOME="$PWD" \
             CUDA_ARCH=compute_90 CUDA_CODE=compute_90 \
             CUDA_LIB="-cudart shared" 2>&1 | tee build.log
-          ! grep -E '^(NVCC|CC)_FAILED' build.log
+          if grep -E '^(NVCC|CC)_FAILED' build.log; then echo "::error::found '^(NVCC|CC)_FAILED' in the output"; exit 1; fi
           test -x tests/ten4
 
       - name: Run example scripts and check results
